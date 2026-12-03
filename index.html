@@ -196,7 +196,7 @@
                     </div>
                 </div>
 
-                <button onclick="startQuiz()" class="w-full sm:w-auto px-8 py-4 bg-ink text-cream font-bold text-base sm:text-lg editorial-btn flex items-center justify-center gap-2.5 hover:bg-ink/90">
+                <button onclick="openPassionScreen()" class="w-full sm:w-auto px-8 py-4 bg-ink text-cream font-bold text-base sm:text-lg editorial-btn flex items-center justify-center gap-2.5 hover:bg-ink/90">
                     <span>Start the Career Check</span>
                     <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
                         <line x1="5" y1="12" x2="19" y2="12"/>
@@ -214,8 +214,107 @@
             </div>
         </section>
 
+        <!-- SCREEN 1.5: PASSION & INTEREST REFLECTION (BEFORE QUIZ) -->
+        <section id="passion-screen" class="hidden fade-in space-y-5">
+            <div class="editorial-card p-6 sm:p-8 bg-white">
+                <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+                    <span class="px-3 py-1 bg-peach border-2 border-ink rounded-full text-xs font-bold uppercase tracking-wider">
+                        Step 1 of 2 · Your Heart &amp; Passion
+                    </span>
+                    <span class="text-xs font-semibold text-ink/65">Takes 45 seconds</span>
+                </div>
+
+                <h2 class="font-serif text-2xl sm:text-3xl font-bold text-ink leading-snug mb-2">
+                    Before we test your personality, tell us what you genuinely love.
+                </h2>
+                <p class="text-sm text-ink/75 mb-6">
+                    Forget salary packages and peer pressure for a minute. We’ll compare your dream with your natural everyday personality to see if they click—or find a smarter role inside the same field.
+                </p>
+
+                <div class="space-y-6">
+                    <!-- Question A: Passion Beyond Money -->
+                    <div>
+                        <label for="passion-input" class="block font-bold text-sm sm:text-base text-ink mb-2">
+                            1. If money wasn’t a worry, what kind of work or activity would you happily spend hours doing?
+                        </label>
+                        <input id="passion-input" type="text" placeholder="e.g., Designing apps, helping people, building startups, studying biology..." class="w-full px-4 py-3 bg-cream border-2 border-ink rounded-xl text-sm sm:text-base text-ink placeholder:text-ink/40 focus:outline-none focus:bg-butter/40 transition-colors">
+                        
+                        <!-- Quick-Tap Passion Pills -->
+                        <div class="flex flex-wrap gap-2 mt-2.5" id="passion-pills">
+                            <button type="button" onclick="togglePassionPill(this, 'Coding & Tech')" class="passion-pill px-3 py-1.5 bg-cream hover:bg-butter border-2 border-ink rounded-full text-xs font-semibold transition-all">Coding &amp; Tech</button>
+                            <button type="button" onclick="togglePassionPill(this, 'Art & Design')" class="passion-pill px-3 py-1.5 bg-cream hover:bg-butter border-2 border-ink rounded-full text-xs font-semibold transition-all">Art &amp; Design</button>
+                            <button type="button" onclick="togglePassionPill(this, 'Business & Startups')" class="passion-pill px-3 py-1.5 bg-cream hover:bg-butter border-2 border-ink rounded-full text-xs font-semibold transition-all">Business &amp; Startups</button>
+                            <button type="button" onclick="togglePassionPill(this, 'Medicine & Biology')" class="passion-pill px-3 py-1.5 bg-cream hover:bg-butter border-2 border-ink rounded-full text-xs font-semibold transition-all">Medicine &amp; Biology</button>
+                            <button type="button" onclick="togglePassionPill(this, 'Law & Debate')" class="passion-pill px-3 py-1.5 bg-cream hover:bg-butter border-2 border-ink rounded-full text-xs font-semibold transition-all">Law &amp; Debate</button>
+                            <button type="button" onclick="togglePassionPill(this, 'Writing & Media')" class="passion-pill px-3 py-1.5 bg-cream hover:bg-butter border-2 border-ink rounded-full text-xs font-semibold transition-all">Writing &amp; Media</button>
+                            <button type="button" onclick="togglePassionPill(this, 'Psychology & Helping People')" class="passion-pill px-3 py-1.5 bg-cream hover:bg-butter border-2 border-ink rounded-full text-xs font-semibold transition-all">Psychology &amp; Helping People</button>
+                            <button type="button" onclick="togglePassionPill(this, 'Engineering & Machines')" class="passion-pill px-3 py-1.5 bg-cream hover:bg-butter border-2 border-ink rounded-full text-xs font-semibold transition-all">Engineering &amp; Machines</button>
+                            <button type="button" onclick="togglePassionPill(this, 'Finance & Economics')" class="passion-pill px-3 py-1.5 bg-cream hover:bg-butter border-2 border-ink rounded-full text-xs font-semibold transition-all">Finance &amp; Economics</button>
+                        </div>
+                    </div>
+
+                    <!-- Question B: Dream Career Role -->
+                    <div>
+                        <label for="dream-role-input" class="block font-bold text-sm sm:text-base text-ink mb-2">
+                            2. What is a career or dream role you currently have in mind for yourself?
+                        </label>
+                        <input id="dream-role-input" type="text" placeholder="e.g., Software Engineer, Doctor, Graphic Designer, Entrepreneur, Unsure yet" class="w-full px-4 py-3 bg-cream border-2 border-ink rounded-xl text-sm sm:text-base text-ink placeholder:text-ink/40 focus:outline-none focus:bg-butter/40 transition-colors">
+                    </div>
+
+                    <!-- Question C: Core Life Value -->
+                    <div>
+                        <label class="block font-bold text-sm sm:text-base text-ink mb-2.5">
+                            3. What matters most to you in your future life?
+                        </label>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5" id="value-cards">
+                            <button type="button" onclick="selectValueCard(this, 'creative', 'Creating something new')" class="value-card p-3.5 bg-cream border-2 border-ink rounded-xl text-left text-sm font-semibold hover:bg-butter transition-all flex items-center gap-2.5">
+                                <span class="w-6 h-6 rounded-md bg-white border border-ink flex items-center justify-center text-xs shrink-0">✦</span>
+                                <span>Creating something new</span>
+                            </button>
+                            <button type="button" onclick="selectValueCard(this, 'tech', 'Solving tough problems')" class="value-card p-3.5 bg-cream border-2 border-ink rounded-xl text-left text-sm font-semibold hover:bg-butter transition-all flex items-center gap-2.5">
+                                <span class="w-6 h-6 rounded-md bg-white border border-ink flex items-center justify-center text-xs shrink-0">⚙</span>
+                                <span>Solving tough problems</span>
+                            </button>
+                            <button type="button" onclick="selectValueCard(this, 'people', 'Helping & guiding people')" class="value-card p-3.5 bg-cream border-2 border-ink rounded-xl text-left text-sm font-semibold hover:bg-butter transition-all flex items-center gap-2.5">
+                                <span class="w-6 h-6 rounded-md bg-white border border-ink flex items-center justify-center text-xs shrink-0">♥</span>
+                                <span>Helping &amp; guiding people</span>
+                            </button>
+                            <button type="button" onclick="selectValueCard(this, 'business', 'Leading teams & building businesses')" class="value-card p-3.5 bg-cream border-2 border-ink rounded-xl text-left text-sm font-semibold hover:bg-butter transition-all flex items-center gap-2.5">
+                                <span class="w-6 h-6 rounded-md bg-white border border-ink flex items-center justify-center text-xs shrink-0">▲</span>
+                                <span>Leading teams &amp; building businesses</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Validation Hint -->
+                <p id="passion-error" class="hidden text-xs font-bold text-red-700 bg-peach/80 border border-ink rounded-lg px-3 py-2 mt-4">
+                    Please share at least one passion or dream role above so we can tailor your check!
+                </p>
+
+                <!-- Step 1 Controls -->
+                <div class="flex items-center justify-between mt-7 pt-5 border-t-2 border-ink/10">
+                    <button type="button" onclick="resetToHome()" class="px-4 py-2.5 bg-cream text-ink font-semibold text-sm editorial-btn">
+                        ← Home
+                    </button>
+                    <button type="button" onclick="submitPassionStep()" class="px-6 py-3 bg-ink text-cream font-bold text-sm sm:text-base editorial-btn flex items-center gap-2">
+                        <span>Continue to 20-Question Check</span>
+                        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                            <line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </section>
+
         <!-- SCREEN 2: 20-QUESTION PERSONALITY ASSESSMENT -->
         <section id="quiz-screen" class="hidden fade-in space-y-5">
+            <!-- Context Pill showing detected passion focus -->
+            <div id="quiz-context-banner" class="hidden px-4 py-2 bg-lavender/70 border-2 border-ink rounded-xl text-xs font-semibold text-ink flex items-center justify-between gap-2">
+                <span id="quiz-context-text">Checking fit for: Software Engineer</span>
+                <button type="button" onclick="openPassionScreen()" class="underline font-bold hover:text-ink/70 shrink-0">Edit Dream</button>
+            </div>
+
             <!-- Progress Header Card -->
             <div class="bg-white border-2 border-ink rounded-2xl p-4 shadow-editorial-sm">
                 <div class="flex items-center justify-between text-xs sm:text-sm font-bold mb-2">
@@ -268,11 +367,40 @@
 
         <!-- SCREEN 3: RESULTS & CAREER BLUEPRINT -->
         <section id="results-screen" class="hidden fade-in space-y-6">
-            <!-- Top Summary Banner -->
+            <!-- PASSION VS PERSONALITY REALITY CHECK CARD -->
+            <div id="alignment-card" class="editorial-card p-6 sm:p-8 bg-white relative">
+                <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                    <span id="alignment-badge" class="px-3 py-1 bg-sage border-2 border-ink rounded-full text-xs font-bold uppercase tracking-wider">
+                        Passion + Personality Match!
+                    </span>
+                    <span id="detected-field-pill" class="px-3 py-1 bg-cream border border-ink rounded-full text-xs font-semibold">
+                        Field: Tech &amp; Engineering
+                    </span>
+                </div>
+
+                <h2 id="alignment-heading" class="font-serif text-xl sm:text-2xl font-bold text-ink mb-2">
+                    Your natural personality clicks with your dream!
+                </h2>
+                <p id="alignment-explanation" class="text-ink/85 text-sm sm:text-base leading-relaxed mb-4">
+                    Explanation goes here...
+                </p>
+
+                <!-- Alternative Roles Inside Their Interested Field (Shown on Mismatch / Smart Pivot, or as bonus roles) -->
+                <div id="pivot-roles-box" class="bg-cream border-2 border-ink rounded-xl p-4 sm:p-5">
+                    <div class="font-bold text-xs sm:text-sm uppercase tracking-wider text-ink mb-2.5" id="pivot-roles-title">
+                        3 Roles Inside Your Interested Field That Fit Your Real Personality:
+                    </div>
+                    <div id="pivot-roles-list" class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+                        <!-- Injected via JS -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- Top Summary Banner (Overall Personality Match) -->
             <div class="editorial-card p-6 sm:p-8 bg-sage relative">
                 <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
                     <span class="px-3 py-1 bg-white border-2 border-ink rounded-full text-xs font-bold uppercase tracking-wider">
-                        Your Career Blueprint
+                        Your Core Personality Blueprint
                     </span>
                     <span id="top-match-score" class="px-3 py-1 bg-butter border-2 border-ink rounded-full text-xs font-bold">
                         92% Personality Fit
@@ -350,17 +478,17 @@
 
             <!-- Action Footer -->
             <div class="flex flex-col sm:flex-row items-center justify-center gap-3 pt-2">
-                <button onclick="startQuiz()" class="w-full sm:w-auto px-6 py-3.5 bg-white text-ink font-bold text-sm editorial-btn flex items-center justify-center gap-2">
+                <button onclick="openPassionScreen()" class="w-full sm:w-auto px-6 py-3.5 bg-white text-ink font-bold text-sm editorial-btn flex items-center justify-center gap-2">
                     <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
                         <polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"/>
                     </svg>
-                    <span>Retake Assessment</span>
+                    <span>Retake Quiz</span>
                 </button>
                 <button onclick="copySummary()" id="copy-btn" class="w-full sm:w-auto px-6 py-3.5 bg-ink text-cream font-bold text-sm editorial-btn flex items-center justify-center gap-2">
                     <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
                         <rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>
                     </svg>
-                    <span id="copy-btn-text">Copy My Result</span>
+                    <span id="copy-btn-text">Copy My Complete Career Blueprint</span>
                 </button>
             </div>
         </section>
@@ -374,6 +502,177 @@
 
     <!-- Application Logic -->
     <script>
+        /**
+         * 6 Core Interest Fields for Passion-vs-Personality Comparison
+         * Maps each field to:
+         * - expectedTraits: traits typically demanded by traditional roles in that field
+         * - pivotByTrait: 3 tailored roles INSIDE that exact field matched to the user's real dominant personality trait
+         */
+        const interestFieldMap = {
+            tech: {
+                label: "Tech & Engineering",
+                keywords: ["code", "coding", "software", "tech", "engineer", "engineering", "ai", "data", "computer", "app", "web", "cyber", "robot", "machine", "developer", "it", "gaming", "game"],
+                expectedTraits: ["tech"],
+                pivotByTrait: {
+                    tech: [
+                        { role: "AI & Systems Architect", why: "Matches your logical problem-solving and love for building deep tech." },
+                        { role: "Cyber Security Analyst", why: "Channels your analytical brain into protecting digital systems." },
+                        { role: "Full-Stack Product Engineer", why: "Lets you turn ideas into fast, working software from scratch." }
+                    ],
+                    creative: [
+                        { role: "UI/UX & Product Designer", why: "Keeps you in tech while letting your visual and design instincts shine." },
+                        { role: "Creative Technologist / AR-VR Builder", why: "Blends coding environments with art, interaction, and storytelling." },
+                        { role: "Game Environment & Interaction Designer", why: "Focuses on feel, aesthetics, and player experience over pure backend math." }
+                    ],
+                    business: [
+                        { role: "Tech Product Manager", why: "You lead what gets built and why—without spending all day writing code." },
+                        { role: "Tech Startup Founder / Growth Lead", why: "Combines your love for technology with strategy, users, and business." },
+                        { role: "Solutions & Pre-Sales Consultant", why: "Bridges tech products with real-world client problems and deals." }
+                    ],
+                    people: [
+                        { role: "UX Researcher & Human-AI Specialist", why: "Studies how real people behave with technology to make apps humane." },
+                        { role: "Developer Relations & Tech Educator", why: "Uses your communication gifts to teach, mentor, and build communities." },
+                        { role: "Tech Ethics & Digital Policy Advisor", why: "Focuses on how technology impacts society, privacy, and everyday lives." }
+                    ]
+                }
+            },
+            design: {
+                label: "Design & Creative Arts",
+                keywords: ["art", "design", "designer", "graphic", "fashion", "ui", "ux", "draw", "sketch", "animation", "film", "photo", "music", "architecture", "interior", "creative", "video"],
+                expectedTraits: ["creative"],
+                pivotByTrait: {
+                    tech: [
+                        { role: "Design Systems & Frontend Engineer", why: "Combines your love for aesthetics with clean code and logic." },
+                        { role: "3D Technical Artist / VFX Specialist", why: "Uses structured tools and physics simulation to craft visual worlds." },
+                        { role: "Computational & Parametric Architect", why: "Blends algorithmic precision with spatial and structural design." }
+                    ],
+                    creative: [
+                        { role: "Brand Identity & Visual Designer", why: "Direct outlet for your strong eye for color, typography, and originality." },
+                        { role: "Digital Product & Experience Designer", why: "Crafts intuitive apps and physical products people love using." },
+                        { role: "Film Director / Motion Storyteller", why: "Turns your visual imagination into compelling narratives." }
+                    ],
+                    business: [
+                        { role: "Creative Director & Brand Strategist", why: "Leads creative teams and turns aesthetics into commercial brand value." },
+                        { role: "Design Agency Founder / Art Producer", why: "Manages budgets, clients, and high-impact creative campaigns." },
+                        { role: "Fashion & Luxury Retail Merchandiser", why: "Pairs trend taste with pricing, inventory, and market demand." }
+                    ],
+                    people: [
+                        { role: "Design Researcher & Service Designer", why: "Interviews real people to design better hospitals, schools, and public spaces." },
+                        { role: "Art Therapist / Creative Arts Educator", why: "Uses creativity as a tool to heal, guide, and inspire students." },
+                        { role: "Community & Cultural Curator", why: "Connects artists, audiences, and meaningful stories together." }
+                    ]
+                }
+            },
+            business: {
+                label: "Business, Startups & Finance",
+                keywords: ["business", "startup", "entrepreneur", "finance", "economics", "money", "stock", "invest", "marketing", "management", "mba", "ca", "commerce", "company", "founder", "sales"],
+                expectedTraits: ["business"],
+                pivotByTrait: {
+                    tech: [
+                        { role: "Fintech & Quantitative Analyst", why: "Applies data, models, and tech precision to finance and markets." },
+                        { role: "Business Intelligence & Data Strategist", why: "Uses hard numbers and analytics to guide big company decisions." },
+                        { role: "Growth & Marketing Automation Engineer", why: "Scales startups using technical tools and experiment tracking." }
+                    ],
+                    creative: [
+                        { role: "Brand Marketing & Creative Strategist", why: "Builds memorable campaigns and brand stories that stand out." },
+                        { role: "Consumer Product & Packaging Innovator", why: "Designs products people immediately notice and want to buy." },
+                        { role: "Content & Social Commerce Creator", why: "Turns visual storytelling into a scalable modern business." }
+                    ],
+                    business: [
+                        { role: "Startup Founder / Venture Builder", why: "Matches your natural instinct for execution, risk, and opportunity." },
+                        { role: "Investment Banking & Venture Analyst", why: "Evaluates companies, deals, and financial growth at high speed." },
+                        { role: "Management & Strategy Consultant", why: "Solves tough operational bottlenecks for growing organizations." }
+                    ],
+                    people: [
+                        { role: "People Operations & Culture Lead (HR)", why: "Builds high-trust teams and helps employees thrive in startups." },
+                        { role: "Client Partnerships & Negotiation Lead", why: "Uses empathy and persuasion to build long-term business relationships." },
+                        { role: "Social Entrepreneur / Impact Investor", why: "Builds sustainable businesses that solve real community problems." }
+                    ]
+                }
+            },
+            healthcare: {
+                label: "Healthcare & Life Sciences",
+                keywords: ["doctor", "medicine", "medical", "biology", "bio", "nurse", "surgeon", "health", "hospital", "pharma", "dentist", "vet", "genetics", "biotech", "therapy"],
+                expectedTraits: ["tech", "people"],
+                pivotByTrait: {
+                    tech: [
+                        { role: "Biotech & Genetic Data Researcher", why: "Focuses on lab discovery, bioinformatics, and medical innovation." },
+                        { role: "Biomedical Device & HealthTech Engineer", why: "Builds diagnostic machines and smart health wearables." },
+                        { role: "Clinical Diagnostics & Pathology Specialist", why: "Uses precision analysis and science to solve medical puzzles." }
+                    ],
+                    creative: [
+                        { role: "Medical Illustrator & Health Communicator", why: "Visualizes complex biology and anatomy for students and patients." },
+                        { role: "Healthcare Experience & Hospital Designer", why: "Redesigns clinics and health apps to feel calm and human-friendly." },
+                        { role: "Prosthetics & Assistive Product Designer", why: "Combines human anatomy with thoughtful industrial design." }
+                    ],
+                    business: [
+                        { role: "Hospital & Healthcare Operations Manager", why: "Runs medical systems efficiently without needing to be a surgeon." },
+                        { role: "Pharma Strategy & Biotech Product Lead", why: "Brings life-saving treatments from labs to the people who need them." },
+                        { role: "Health-Tech Startup Founder", why: "Builds scalable digital clinics, wellness, or diagnostic ventures." }
+                    ],
+                    people: [
+                        { role: "Clinical Psychologist / Patient Counselor", why: "Focuses deeply on emotional healing, listening, and human care." },
+                        { role: "Public Health & Nutrition Educator", why: "Guides communities toward healthier everyday habits and prevention." },
+                        { role: "Physiotherapist / Rehabilitation Specialist", why: "Works one-on-one helping patients recover mobility and confidence." }
+                    ]
+                }
+            },
+            media: {
+                label: "Media, Law & Communication",
+                keywords: ["law", "lawyer", "judge", "debate", "writing", "writer", "journalism", "media", "news", "upsc", "civil", "politics", "policy", "author", "content", "podcast", "communication"],
+                expectedTraits: ["people", "creative"],
+                pivotByTrait: {
+                    tech: [
+                        { role: "Cyber Law & Intellectual Property Specialist", why: "Combines legal reasoning with technology, AI, and digital rights." },
+                        { role: "Data Journalist & Investigative Analyst", why: "Uncovers hidden stories using public datasets and fact-checking." },
+                        { role: "LegalTech & Policy Systems Analyst", why: "Builds structured frameworks and tools for modern governance." }
+                    ],
+                    creative: [
+                        { role: "Documentary Filmmaker & Visual Journalist", why: "Tells powerful real-world stories through video and narrative craft." },
+                        { role: "Screenwriter / Editorial Content Creator", why: "Channels your imagination into scripts, books, and digital media." },
+                        { role: "Brand Storyteller & Campaign Copywriter", why: "Crafts words and concepts that move audiences to act." }
+                    ],
+                    business: [
+                        { role: "Corporate & Mergers Lawyer", why: "Uses sharp negotiation and strategy in high-stakes business deals." },
+                        { role: "Media & Entertainment Producer", why: "Manages budgets, talent, and distribution for shows and creators." },
+                        { role: "Public Relations & Crisis Strategist", why: "Protects and grows public reputation for leaders and companies." }
+                    ],
+                    people: [
+                        { role: "Human Rights / Constitutional Advocate", why: "Stands up for fairness, justice, and voices that need representation." },
+                        { role: "Public Policy & Civil Services Leader", why: "Works directly with communities to solve real civic challenges." },
+                        { role: "Broadcast Anchor & Podcast Host", why: "Uses warmth and curiosity to interview and connect with people." }
+                    ]
+                }
+            },
+            psychology: {
+                label: "Psychology, Education & Social Impact",
+                keywords: ["psychology", "psychologist", "counsel", "help", "people", "teach", "teacher", "professor", "education", "ngo", "social", "human", "mentor", "coach", "behavior"],
+                expectedTraits: ["people"],
+                pivotByTrait: {
+                    tech: [
+                        { role: "Cognitive Science & EdTech Builder", why: "Builds smart learning apps grounded in how the human brain works." },
+                        { role: "Behavioral Data & Survey Researcher", why: "Uses statistics and experiments to understand human patterns." },
+                        { role: "Human-Computer Interaction Researcher", why: "Tests and improves how people interact with software daily." }
+                    ],
+                    creative: [
+                        { role: "Educational Content & Curriculum Designer", why: "Turns boring textbooks into engaging visual stories and games." },
+                        { role: "Expressive Arts & Play Therapist", why: "Helps children and adults process emotions through art and music." },
+                        { role: "Social Impact Documentary Creator", why: "Raises awareness for important human causes through storytelling." }
+                    ],
+                    business: [
+                        { role: "Organizational Psychologist & HR Strategist", why: "Helps companies build healthier workplaces and strong leadership." },
+                        { role: "EdTech or Social Venture Founder", why: "Scales education or mental wellness tools sustainably." },
+                        { role: "Consumer Behavior & Market Insights Lead", why: "Helps ethical brands understand what motivates everyday choices." }
+                    ],
+                    people: [
+                        { role: "Counseling / Clinical Psychologist", why: "Matches your deep empathy and patience for guiding individuals." },
+                        { role: "Career Counselor & Student Mentor", why: "Helps young people navigate tough life crossroads with clarity." },
+                        { role: "Non-Profit & Community Program Director", why: "Leads grassroots initiatives that directly uplift families." }
+                    ]
+                }
+            }
+        };
+
         /**
          * 20 Relatable, Real-Life Personality Questions for Class 12th Students
          * Dimensions:
@@ -653,25 +952,121 @@
         let currentIndex = 0;
         let userAnswers = new Array(questions.length).fill(null);
         let latestResultSummary = "";
+        let userPassionData = {
+            passionText: "",
+            selectedPills: [],
+            dreamRole: "",
+            coreValueKey: "",
+            coreValueLabel: "",
+            detectedFieldKey: "tech"
+        };
 
         // DOM References
         const homeScreen = document.getElementById('home-screen');
+        const passionScreen = document.getElementById('passion-screen');
         const quizScreen = document.getElementById('quiz-screen');
         const resultsScreen = document.getElementById('results-screen');
 
         function resetToHome() {
+            passionScreen.classList.add('hidden');
             quizScreen.classList.add('hidden');
             resultsScreen.classList.add('hidden');
             homeScreen.classList.remove('hidden');
             window.scrollTo({ top: 0, behavior: 'smooth' });
         }
 
+        function openPassionScreen() {
+            homeScreen.classList.add('hidden');
+            quizScreen.classList.add('hidden');
+            resultsScreen.classList.add('hidden');
+            passionScreen.classList.remove('hidden');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function togglePassionPill(btn, label) {
+            const idx = userPassionData.selectedPills.indexOf(label);
+            if (idx > -1) {
+                userPassionData.selectedPills.splice(idx, 1);
+                btn.classList.remove('bg-sage', 'shadow-editorial-sm');
+                btn.classList.add('bg-cream');
+            } else {
+                userPassionData.selectedPills.push(label);
+                btn.classList.remove('bg-cream');
+                btn.classList.add('bg-sage', 'shadow-editorial-sm');
+            }
+        }
+
+        function selectValueCard(btn, traitKey, label) {
+            document.querySelectorAll('.value-card').forEach(card => {
+                card.classList.remove('bg-lavender', 'shadow-editorial-sm');
+                card.classList.add('bg-cream');
+            });
+            btn.classList.remove('bg-cream');
+            btn.classList.add('bg-lavender', 'shadow-editorial-sm');
+            userPassionData.coreValueKey = traitKey;
+            userPassionData.coreValueLabel = label;
+        }
+
+        function detectInterestField(combinedText, fallbackTrait) {
+            const lower = combinedText.toLowerCase();
+            let bestField = null;
+            let bestHits = 0;
+
+            for (const [fieldKey, fieldObj] of Object.entries(interestFieldMap)) {
+                let hits = 0;
+                fieldObj.keywords.forEach(kw => {
+                    if (lower.includes(kw)) hits++;
+                });
+                if (hits > bestHits) {
+                    bestHits = hits;
+                    bestField = fieldKey;
+                }
+            }
+
+            if (bestField) return bestField;
+
+            // Fallback mapping if user wrote something very general or "Unsure yet"
+            if (fallbackTrait === 'creative') return 'design';
+            if (fallbackTrait === 'business') return 'business';
+            if (fallbackTrait === 'people') return 'psychology';
+            return 'tech';
+        }
+
+        function submitPassionStep() {
+            const passionInput = document.getElementById('passion-input').value.trim();
+            const dreamRoleInput = document.getElementById('dream-role-input').value.trim();
+            const errorEl = document.getElementById('passion-error');
+
+            if (!passionInput && userPassionData.selectedPills.length === 0 && !dreamRoleInput) {
+                errorEl.classList.remove('hidden');
+                return;
+            }
+            errorEl.classList.add('hidden');
+
+            userPassionData.passionText = passionInput;
+            userPassionData.dreamRole = dreamRoleInput || (userPassionData.selectedPills[0] ? `${userPassionData.selectedPills[0]} Specialist` : "Exploring Options");
+
+            const combined = `${passionInput} ${userPassionData.selectedPills.join(' ')} ${dreamRoleInput}`;
+            userPassionData.detectedFieldKey = detectInterestField(combined, userPassionData.coreValueKey);
+
+            startQuiz();
+        }
+
         function startQuiz() {
             currentIndex = 0;
             userAnswers = new Array(questions.length).fill(null);
             homeScreen.classList.add('hidden');
+            passionScreen.classList.add('hidden');
             resultsScreen.classList.add('hidden');
             quizScreen.classList.remove('hidden');
+
+            // Update subtle context banner above quiz
+            const contextBanner = document.getElementById('quiz-context-banner');
+            const contextText = document.getElementById('quiz-context-text');
+            const fieldLabel = interestFieldMap[userPassionData.detectedFieldKey].label;
+            contextText.textContent = `Testing personality fit for: "${userPassionData.dreamRole}" (${fieldLabel})`;
+            contextBanner.classList.remove('hidden');
+
             renderQuestion();
             window.scrollTo({ top: 0, behavior: 'smooth' });
         }
@@ -680,9 +1075,10 @@
             const q = questions[currentIndex];
             const total = questions.length;
             const progress = Math.round(((currentIndex + 1) / total) * 100);
+            const fieldLabel = interestFieldMap[userPassionData.detectedFieldKey].label;
 
             document.getElementById('question-counter').textContent = `Question ${currentIndex + 1} of ${total}`;
-            document.getElementById('category-badge').textContent = q.category;
+            document.getElementById('category-badge').textContent = `${q.category} · ${fieldLabel}`;
             document.getElementById('progress-percent').textContent = `${progress}%`;
             document.getElementById('progress-bar').style.width = `${progress}%`;
             document.getElementById('question-text').textContent = `${currentIndex + 1}. ${q.text}`;
@@ -812,8 +1208,54 @@
                 <span class="px-2.5 py-1 bg-white border border-ink rounded-lg text-ink">${p.split(' (')[0]}</span>
             `).join('');
 
-            // Save summary for clipboard copy
-            latestResultSummary = `My TraiL Class 12th Career Match:\n#1 ${topProfile.title} (${topPercent}% Fit)\n• Top Degree: ${topProfile.coreDegrees[0]}\n• Modern Path: ${topProfile.modernPaths[0]}\n#2 ${secondProfile.title} (${secondPercent}% Fit)`;
+            // PASSION VS PERSONALITY COMPARISON LOGIC
+            const fieldObj = interestFieldMap[userPassionData.detectedFieldKey];
+            const isAligned = fieldObj.expectedTraits.includes(topKey) || fieldObj.expectedTraits.includes(secondKey);
+            const alignmentCard = document.getElementById('alignment-card');
+            const alignmentBadge = document.getElementById('alignment-badge');
+            const alignmentHeading = document.getElementById('alignment-heading');
+            const alignmentExplanation = document.getElementById('alignment-explanation');
+            const pivotRolesTitle = document.getElementById('pivot-roles-title');
+            const pivotRolesList = document.getElementById('pivot-roles-list');
+
+            document.getElementById('detected-field-pill').textContent = `Interested Field: ${fieldObj.label}`;
+
+            const tailoredFieldRoles = fieldObj.pivotByTrait[topKey];
+            const traitNames = {
+                tech: "Analytical & Systems-Focused",
+                creative: "Creative & Visual",
+                business: "Strategic & Outcome-Driven",
+                people: "Empathetic & People-First"
+            };
+
+            if (isAligned) {
+                alignmentCard.classList.remove('bg-peach/45');
+                alignmentCard.classList.add('bg-white');
+                alignmentBadge.className = "px-3 py-1 bg-sage border-2 border-ink rounded-full text-xs font-bold uppercase tracking-wider";
+                alignmentBadge.textContent = "✦ Passion + Personality Match!";
+                alignmentHeading.textContent = `Great news: Your natural personality clicks with "${userPassionData.dreamRole}"!`;
+                alignmentExplanation.textContent = `You shared an interest in ${fieldObj.label}, and your 20 everyday answers show a strongly ${traitNames[topKey]} personality (${topPercent}% fit). That means the daily work required in this field won't feel forced—it plays directly to how your brain naturally operates.`;
+                pivotRolesTitle.textContent = `Top Roles Inside ${fieldObj.label} Tailored to Your Strengths:`;
+            } else {
+                alignmentCard.classList.remove('bg-white');
+                alignmentCard.classList.add('bg-peach/45');
+                alignmentBadge.className = "px-3 py-1 bg-butter border-2 border-ink rounded-full text-xs font-bold uppercase tracking-wider";
+                alignmentBadge.textContent = "⚡ Reality Check & Smart Pivot";
+                alignmentHeading.textContent = `You love ${fieldObj.label}, but a traditional "${userPassionData.dreamRole}" path might drain you.`;
+                alignmentExplanation.textContent = `Your everyday habits show a strongly ${traitNames[topKey]} personality (${topPercent}% fit), whereas traditional roles in ${fieldObj.label} usually demand a different daily work style. Instead of giving up on ${fieldObj.label}, here are 3 roles inside your exact passion field built for your real personality:`;
+                pivotRolesTitle.textContent = `3 Best-Fit Roles Inside ${fieldObj.label} for Your Personality:`;
+            }
+
+            pivotRolesList.innerHTML = tailoredFieldRoles.map(item => `
+                <div class="p-3.5 bg-white border-2 border-ink rounded-xl shadow-editorial-sm flex flex-col justify-between">
+                    <div class="font-bold text-sm text-ink mb-1">${item.role}</div>
+                    <div class="text-xs text-ink/75 leading-relaxed">${item.why}</div>
+                </div>
+            `).join('');
+
+            // Save complete summary for clipboard copy
+            const pivotNames = tailoredFieldRoles.map(r => r.role).join(', ');
+            latestResultSummary = `My TraiL Class 12th Career Blueprint:\n• Stated Dream / Passion: ${userPassionData.dreamRole} (${fieldObj.label})\n• Alignment Check: ${isAligned ? 'Strong Match!' : 'Smart Pivot Recommended'}\n• Best-Fit Roles in ${fieldObj.label}: ${pivotNames}\n\nOverall Personality Match:\n#1 ${topProfile.title} (${topPercent}% Fit)\n• Top Degree: ${topProfile.coreDegrees[0]}\n• Modern Path: ${topProfile.modernPaths[0]}\n#2 ${secondProfile.title} (${secondPercent}% Fit)`;
 
             // Switch Screens
             quizScreen.classList.add('hidden');
@@ -829,9 +1271,9 @@
             try {
                 document.execCommand('copy');
                 const btnText = document.getElementById('copy-btn-text');
-                btnText.textContent = 'Copied to Clipboard!';
+                btnText.textContent = 'Copied Blueprint!';
                 setTimeout(() => {
-                    btnText.textContent = 'Copy My Result';
+                    btnText.textContent = 'Copy My Complete Career Blueprint';
                 }, 2200);
             } catch (err) {
                 console.error('Copy failed', err);
