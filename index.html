@@ -1,543 +1,843 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>TraiL — Discover Your Future Career & Degree Path</title>
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <style>
-    :root {
-      --primary: #6366f1;
-      --primary-hover: #4f46e5;
-      --accent: #ec4899;
-      --bg: #0f172a;
-      --card-bg: #1e293b;
-      --text: #f8fafc;
-      --muted: #94a3b8;
-      --border: #334155;
-      --success-bg: rgba(16, 185, 129, 0.15);
-      --success-text: #34d399;
-    }
-    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Plus Jakarta Sans', sans-serif; }
-    body { background: var(--bg); color: var(--text); min-height: 100vh; display: flex; flex-direction: column; background-image: radial-gradient(circle at 10% 20%, rgba(99, 102, 241, 0.15) 0%, transparent 40%), radial-gradient(circle at 90% 80%, rgba(236, 72, 153, 0.1) 0%, transparent 40%); }
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TraiL — Class 12th Career Guide</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Plus Jakarta Sans & Fraunces (Editorial Serif) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
     
-    header { background: rgba(30, 41, 59, 0.8); backdrop-filter: blur(12px); border-bottom: 1px solid var(--border); padding: 18px 28px; display: flex; justify-content: space-between; align-items: center; position: sticky; top: 0; z-index: 100; }
-    .logo { font-size: 1.6rem; font-weight: 800; background: linear-gradient(135deg, #818cf8, #ec4899); -webkit-background-clip: text; -webkit-text-fill-color: transparent; cursor: pointer; display: flex; align-items: center; gap: 8px; }
-    .badge-top { background: rgba(99, 102, 241, 0.2); color: #818cf8; border: 1px solid rgba(99, 102, 241, 0.3); padding: 6px 14px; border-radius: 999px; font-size: 0.8rem; font-weight: 700; letter-spacing: 0.5px; text-transform: uppercase; }
-
-    .container { max-width: 880px; margin: 0 auto; padding: 36px 20px 80px; width: 100%; flex: 1; }
-    .screen { display: none; animation: fadeIn 0.3s cubic-bezier(0.16, 1, 0.3, 1); }
-    .screen.active { display: block; }
-    @keyframes fadeIn { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: translateY(0); } }
-
-    /* Screen 1: Hero */
-    .hero { text-align: center; padding: 48px 24px; background: var(--card-bg); border-radius: 28px; border: 1px solid var(--border); box-shadow: 0 20px 40px rgba(0,0,0,0.3); position: relative; overflow: hidden; margin-bottom: 32px; }
-    .hero::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 4px; background: linear-gradient(90deg, #6366f1, #ec4899); }
-    .hero h1 { font-size: 2.4rem; font-weight: 800; margin-bottom: 16px; letter-spacing: -0.5px; line-height: 1.2; }
-    .hero h1 span { background: linear-gradient(135deg, #818cf8, #f472b6); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
-    .hero p { color: var(--muted); max-width: 600px; margin: 0 auto 32px; font-size: 1.1rem; line-height: 1.6; }
-    
-    .btn { background: linear-gradient(135deg, var(--primary), #4f46e5); color: #fff; border: none; padding: 16px 36px; font-size: 1.05rem; font-weight: 700; border-radius: 16px; cursor: pointer; transition: all 0.25s ease; box-shadow: 0 8px 20px rgba(99, 102, 241, 0.4); display: inline-flex; align-items: center; gap: 10px; }
-    .btn:hover { transform: translateY(-2px); box-shadow: 0 12px 28px rgba(99, 102, 241, 0.6); }
-    .btn-outline { background: transparent; color: var(--text); border: 2px solid var(--border); padding: 14px 26px; font-size: 1rem; font-weight: 600; border-radius: 14px; cursor: pointer; transition: 0.2s; }
-    .btn-outline:hover { border-color: var(--primary); background: rgba(99, 102, 241, 0.1); }
-
-    .features-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 20px; }
-    .feature-card { background: var(--card-bg); padding: 26px; border-radius: 20px; border: 1px solid var(--border); transition: transform 0.2s; }
-    .feature-card:hover { transform: translateY(-4px); border-color: #475569; }
-    .feature-icon { width: 44px; height: 44px; background: rgba(99, 102, 241, 0.15); color: #818cf8; font-weight: 800; font-size: 1.1rem; border-radius: 12px; display: flex; align-items: center; justify-content: center; margin-bottom: 16px; }
-    .feature-card h3 { font-size: 1.1rem; margin-bottom: 8px; font-weight: 700; }
-    .feature-card p { font-size: 0.92rem; color: var(--muted); line-height: 1.5; }
-
-    /* Screen 2: Quiz */
-    .quiz-card { background: var(--card-bg); padding: 36px; border-radius: 28px; border: 1px solid var(--border); box-shadow: 0 20px 40px rgba(0,0,0,0.3); }
-    .progress-wrap { margin-bottom: 28px; }
-    .progress-meta { display: flex; justify-content: space-between; font-size: 0.9rem; color: var(--muted); font-weight: 700; margin-bottom: 10px; text-transform: uppercase; letter-spacing: 0.5px; }
-    .progress-bar { height: 10px; background: #0f172a; border-radius: 999px; overflow: hidden; border: 1px solid var(--border); }
-    .progress-fill { height: 100%; background: linear-gradient(90deg, #6366f1, #ec4899); width: 5%; transition: width 0.4s ease; }
-    
-    .question-box { margin-bottom: 28px; }
-    .question-category { font-size: 0.85rem; color: #818cf8; font-weight: 700; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 8px; }
-    .question-text { font-size: 1.4rem; font-weight: 800; line-height: 1.4; color: var(--text); }
-    
-    .options { display: flex; flex-direction: column; gap: 14px; margin-bottom: 32px; }
-    .option-btn { text-align: left; padding: 18px 22px; border: 2px solid var(--border); border-radius: 16px; background: #0f172a; font-size: 1.05rem; font-weight: 600; cursor: pointer; transition: all 0.2s ease; color: var(--text); display: flex; align-items: center; justify-content: space-between; }
-    .option-btn:hover { border-color: #818cf8; background: rgba(99, 102, 241, 0.08); transform: translateX(4px); }
-    .option-btn.selected { border-color: var(--primary); background: rgba(99, 102, 241, 0.2); color: #818cf8; box-shadow: 0 0 20px rgba(99, 102, 241, 0.2); }
-    .quiz-nav { display: flex; justify-content: space-between; gap: 16px; }
-
-    /* Screen 3: Results */
-    .result-hero { background: linear-gradient(135deg, #312e81, #831843); padding: 36px; border-radius: 28px; border: 1px solid rgba(255,255,255,0.1); margin-bottom: 32px; box-shadow: 0 20px 40px rgba(0,0,0,0.4); text-align: center; }
-    .result-hero h2 { font-size: 2rem; font-weight: 800; margin-bottom: 10px; }
-    .result-hero p { color: #cbd5e1; font-size: 1.05rem; max-width: 600px; margin: 0 auto; line-height: 1.6; }
-
-    .career-card { background: var(--card-bg); border: 1px solid var(--border); border-radius: 24px; padding: 30px; margin-bottom: 24px; box-shadow: 0 10px 30px rgba(0,0,0,0.2); position: relative; overflow: hidden; }
-    .career-card::before { content: ''; position: absolute; left: 0; top: 0; bottom: 0; width: 6px; background: var(--primary); }
-    .career-top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-start; gap: 14px; margin-bottom: 16px; }
-    .career-title { font-size: 1.4rem; font-weight: 800; color: #fff; }
-    .badges { display: flex; gap: 8px; flex-wrap: wrap; }
-    .fit-badge { background: rgba(99, 102, 241, 0.2); color: #818cf8; border: 1px solid rgba(99, 102, 241, 0.3); padding: 6px 14px; border-radius: 999px; font-weight: 700; font-size: 0.85rem; }
-    .type-badge { background: rgba(236, 72, 153, 0.2); color: #f472b6; border: 1px solid rgba(236, 72, 153, 0.3); padding: 6px 14px; border-radius: 999px; font-weight: 700; font-size: 0.85rem; }
-    .demand-badge { background: var(--success-bg); color: var(--success-text); border: 1px solid rgba(52, 211, 153, 0.3); padding: 6px 14px; border-radius: 999px; font-weight: 700; font-size: 0.85rem; }
-    
-    .career-desc { color: var(--muted); margin-bottom: 20px; font-size: 1.02rem; line-height: 1.6; }
-    
-    .courses-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
-    @media (max-width: 640px) { .courses-grid { grid-template-columns: 1fr; } }
-    
-    .course-box { background: #0f172a; border-radius: 16px; padding: 18px; border: 1px solid var(--border); }
-    .course-box h4 { font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.5px; color: #818cf8; margin-bottom: 10px; font-weight: 700; display: flex; align-items: center; gap: 6px; }
-    .course-box ul { list-style: none; }
-    .course-box li { padding: 5px 0; font-weight: 600; font-size: 0.95rem; color: #e2e8f0; display: flex; align-items: center; gap: 8px; }
-    .course-box li::before { content: '\2022'; color: var(--accent); font-weight: bold; }
-
-    .actions-row { display: flex; gap: 16px; flex-wrap: wrap; margin-top: 36px; justify-content: center; }
-  </style>
-</head>
-<body>
-  <header>
-    <div class="logo" onclick="showScreen('home')">✨ TraiL</div>
-    <span class="badge-top">Class 12th Ultimate Roadmap</span>
-  </header>
-
-  <div class="container">
-    <!-- SCREEN 1: HOME -->
-    <section id="home" class="screen active">
-      <div class="hero">
-        <h1>Shape Your Destiny After <span>Class 12th</span></h1>
-        <p>Go beyond traditional assumptions. Take our deep 20-question psychological and analytical assessment to unlock a curated mix of core academic degrees and high-demand unconventional career paths.</p>
-        <button class="btn" onclick="startQuiz()">Launch Career Assessment &rarr;</button>
-      </div>
-      <div class="features-grid">
-        <div class="feature-card">
-          <div class="feature-icon">20</div>
-          <h3>Deep Analytical Test</h3>
-          <p>Psychometric questions measuring cognitive traits, risk appetite, and creative drive.</p>
-        </div>
-        <div class="feature-card">
-          <div class="feature-icon">&#10024;</div>
-          <h3>Unconventional Majors</h3>
-          <p>Discover emerging fields like UX Engineering, Bio-informatics, and Game Psychology.</p>
-        </div>
-        <div class="feature-card">
-          <div class="feature-icon">&rarr;</div>
-          <h3>Precision Matching</h3>
-          <p>Algorithmically ranked scores mapping your exact personality traits to future job markets.</p>
-        </div>
-      </div>
-    </section>
-
-    <!-- SCREEN 2: QUIZ -->
-    <section id="quiz" class="screen">
-      <div class="quiz-card">
-        <div class="progress-wrap">
-          <div class="progress-meta">
-            <span id="q-counter">Question 1 of 20</span>
-            <span id="q-percent">5%</span>
-          </div>
-          <div class="progress-bar"><div id="progress-fill" class="progress-fill"></div></div>
-        </div>
-        <div class="question-box">
-          <div id="question-cat" class="question-category">Cognitive Style</div>
-          <div id="question-text" class="question-text"></div>
-        </div>
-        <div id="options-list" class="options"></div>
-        <div class="quiz-nav">
-          <button class="btn-outline" onclick="prevQuestion()">&larr; Previous</button>
-          <button id="next-btn" class="btn" onclick="nextQuestion()" disabled>Next Question &rarr;</button>
-        </div>
-      </div>
-    </section>
-
-    <!-- SCREEN 3: RESULTS -->
-    <section id="results" class="screen">
-      <div class="result-hero">
-        <h2>Your Comprehensive Career Blueprint</h2>
-        <p>Based on your deep analytical profile, we have matched you with top-tier career ecosystems featuring both core university degrees and futuristic unconventional paths:</p>
-      </div>
-      <div id="results-container"></div>
-      <div class="actions-row">
-        <button class="btn" onclick="startQuiz()">Retake Assessment</button>
-        <button class="btn-outline" onclick="window.print()">Export / Print Roadmap</button>
-      </div>
-    </section>
-  </div>
-
-  <script>
-    const questions = [
-      {
-        cat: "Problem Solving Style",
-        q: "1. When faced with an ambiguous, complex system failure, what is your immediate mental reaction?",
-        options: [
-          { text: "Break it down into raw data logs and trace equations logically.", cat: "tech" },
-          { text: "Analyze how it impacts users and brainstorm an intuitive redesign.", cat: "design" },
-          { text: "Evaluate the financial risk and restructure the operational workflow.", cat: "business" },
-          { text: "Investigate human behavior patterns and emotional friction points.", cat: "care" }
-        ]
-      },
-      {
-        cat: "Risk & Ambition",
-        q: "2. Which scenario sounds most exhilarating for your professional future?",
-        options: [
-          { text: "Architecting a deep-tech AI model or quantum algorithm from scratch.", cat: "tech" },
-          { text: "Launching a disruptive startup in a brand-new digital market sector.", cat: "business" },
-          { text: "Directing creative art direction for an international media campaign.", cat: "design" },
-          { text: "Pioneering new breakthroughs in mental health therapeutics or genomics.", cat: "care" }
-        ]
-      },
-      {
-        cat: "Cognitive Preference",
-        q: "3. Do you find yourself more fascinated by quantitative mechanics or qualitative human dynamics?",
-        options: [
-          { text: "Pure quantitative mechanics, systems architecture, and automation.", cat: "tech" },
-          { text: "Market economies, strategic negotiation, and capital growth.", cat: "business" },
-          { text: "Visual storytelling, spatial ergonomics, and aesthetic psychology.", cat: "design" },
-          { text: "Cognitive empathy, sociology, and biological wellness.", cat: "care" }
-        ]
-      },
-      {
-        cat: "Work Environment",
-        q: "4. Imagine your ideal workspace 5 years from now. What does it look like?",
-        options: [
-          { text: "An advanced R&D lab or high-speed software development bullpen.", cat: "tech" },
-          { text: "A high-stakes corporate boardroom or fast-moving venture capital firm.", cat: "business" },
-          { text: "An open creative studio filled with monitors, sketchpads, and prototypes.", cat: "design" },
-          { text: "A modern clinic, behavioral lab, or community-driven wellness center.", cat: "care" }
-        ]
-      },
-      {
-        cat: "Learning Instinct",
-        q: "5. When reading articles or watching videos out of pure curiosity, what topic pops up most?",
-        options: [
-          { text: "Coding breakthroughs, space tech, and cyber security.", cat: "tech" },
-          { text: "Venture funding, stock markets, and geopolitical economic trends.", cat: "business" },
-          { text: "Cinematography, UI design trends, and architectural wonders.", cat: "design" },
-          { text: "Neuroscience, behavioral psychology, and human longevity.", cat: "care" }
-        ]
-      },
-      {
-        cat: "Execution Style",
-        q: "6. When executing a major project, what role do you naturally gravitate toward?",
-        options: [
-          { text: "The Lead Engineer / Builder who writes the core functional engine.", cat: "tech" },
-          { text: "The Strategist / Founder who manages deadlines, pitching, and scaling.", cat: "business" },
-          { text: "The Creative Director who crafts the look, feel, and brand identity.", cat: "design" },
-          { text: "The Consultant / Counselor who ensures stakeholder well-being and alignment.", cat: "care" }
-        ]
-      },
-      {
-        cat: "Decision Making",
-        q: "7. When making high-stakes decisions, what is your primary anchor?",
-        options: [
-          { text: "Empirical proof, algorithmic metrics, and hard data.", cat: "tech" },
-          { text: "Return on investment (ROI), market demand, and scalability.", cat: "business" },
-          { text: "User delight, emotional resonance, and visual harmony.", cat: "design" },
-          { text: "Ethical impact, social welfare, and sustainable healing.", cat: "care" }
-        ]
-      },
-      {
-        cat: "Failure Perception",
-        q: "8. How do you feel about trial-and-error experimentation?",
-        options: [
-          { text: "It's debugging code; errors are just bug reports to fix.", cat: "tech" },
-          { text: "It's calculated market pivoting; every failure teaches customer demand.", cat: "business" },
-          { text: "It's rapid prototyping; sketching 20 bad ideas leads to 1 masterpiece.", cat: "design" },
-          { text: "It's observational learning; human trials refine our empathy.", cat: "care" }
-        ]
-      },
-      {
-        cat: "Future Trends",
-        q: "9. Which futuristic domain excites your imagination the most?",
-        options: [
-          { text: "Autonomous robotics and artificial general intelligence.", cat: "tech" },
-          { text: "Global fintech, cryptocurrency ecosystems, and decentralized commerce.", cat: "business" },
-          { text: "Immersive Virtual Reality (VR) environments and spatial computing design.", cat: "design" },
-          { text: "Personalized genetic medicine and neuro-enhancement tech.", cat: "care" }
-        ]
-      },
-      {
-        cat: "Collaboration Drive",
-        q: "10. What style of collaboration brings out your absolute best performance?",
-        options: [
-          { text: "Deep async code reviews and technical hackathons with elite peers.", cat: "tech" },
-          { text: "High-intensity strategy sessions mapping out quarterly milestones.", cat: "business" },
-          { text: "Collaborative whiteboarding and mood-board critique workshops.", cat: "design" },
-          { text: "One-on-one deep mentoring, therapy sessions, or fieldwork.", cat: "care" }
-        ]
-      },
-      {
-        cat: "Intellectual Curiosity",
-        q: "11. If you had an entire weekend free with zero obligations, what would you build or study?",
-        options: [
-          { text: "Code a custom automation script or build a home IoT server.", cat: "tech" },
-          { text: "Analyze financial portfolios or draft a business plan for a new app.", cat: "business" },
-          { text: "Design a digital portfolio piece or shoot a mini documentary.", cat: "design" },
-          { text: "Volunteer for a community initiative or read advanced cognitive science.", cat: "care" }
-        ]
-      },
-      {
-        cat: "Core Motivation",
-        q: "12. What ultimate legacy do you want your career to leave behind?",
-        options: [
-          { text: "Foundational software infrastructure that powers the modern digital world.", cat: "tech" },
-          { text: "Thriving enterprises that create thousands of jobs and shape industries.", cat: "business" },
-          { text: "Aesthetic standards and user experiences that redefine how humans interact.", cat: "design" },
-          { text: "Measurable alleviation of human suffering and mental/physical healing.", cat: "care" }
-        ]
-      },
-      {
-        cat: "Abstract Reasoning",
-        q: "13. How do you process complex, abstract concepts?",
-        options: [
-          { text: "By turning them into logical flowcharts and computational models.", cat: "tech" },
-          { text: "By mapping out supply chains, incentives, and profit margins.", cat: "business" },
-          { text: "By visualizing metaphors, color palettes, and structural shapes.", cat: "design" },
-          { text: "By translating them into human narratives and psychological motivations.", cat: "care" }
-        ]
-      },
-      {
-        cat: "Pace & Pressure",
-        q: "14. How do you handle high-pressure deadlines?",
-        options: [
-          { text: "I lock in, optimize my workflow, and write bulletproof code under pressure.", cat: "tech" },
-          { text: "I delegate tasks, re-prioritize capital, and steer the team toward the goal.", cat: "business" },
-          { text: "I channel the adrenaline into rapid creative execution and aesthetic polish.", cat: "design" },
-          { text: "I stay grounded, maintain calm empathy, and support stressed colleagues.", cat: "care" }
-        ]
-      },
-      {
-        cat: "Tools of Trade",
-        q: "15. Which set of tools sounds most satisfying to master?",
-        options: [
-          { text: "Python, C++, Linux kernels, and neural network frameworks.", cat: "tech" },
-          { text: "Financial models, CRM suites, Excel, and market analytics dashboards.", cat: "business" },
-          { text: "Figma, Blender, Adobe Creative Cloud, and 3D rendering engines.", cat: "design" },
-          { text: "Biomedical lab equipment, psychological evaluation metrics, and clinical tools.", cat: "care" }
-        ]
-      },
-      {
-        cat: "Scale of Impact",
-        q: "16. Do you prefer deep specialized impact or broad systemic influence?",
-        options: [
-          { text: "Deep technical mastery over complex algorithms and kernel optimizations.", cat: "tech" },
-          { text: "Broad economic influence driving international trade and corporate scaling.", cat: "business" },
-          { text: "Cultural influence shaping how society perceives media, art, and products.", cat: "design" },
-          { text: "Deep human impact transforming individual lives and community welfare.", cat: "care" }
-        ]
-      },
-      {
-        cat: "Analytical Challenge",
-        q: "17. What type of puzzle satisfies your mind the most?",
-        options: [
-          { text: "Debugging a cryptic memory leak in an operating system.", cat: "tech" },
-          { text: "Figuring out why a company is losing market share and fixing its funnel.", cat: "business" },
-          { text: "Solving a clunky user journey by reducing app friction to 1 click.", cat: "design" },
-          { text: "Uncovering the root psychological trauma or physiological imbalance in a patient.", cat: "care" }
-        ]
-      },
-      {
-        cat: "Information Intake",
-        q: "18. When learning a new concept, how do you prefer it presented?",
-        options: [
-          { text: "As raw mathematical proofs, architectural diagrams, and code snippets.", cat: "tech" },
-          { text: "As case studies, profit-loss statements, and strategic business frameworks.", cat: "design" }, // wait, business
-          { text: "As visual wireframes, interactive prototypes, and mood boards.", cat: "design" },
-          { text: "As case histories, empathetic narratives, and biological blueprints.", cat: "care" }
-        ]
-      },
-      {
-        cat: "Professional Identity",
-        q: "19. How would you want your peers to introduce you at a summit?",
-        options: [
-          { text: "'A brilliant systems engineer who builds bulletproof infrastructure.'", cat: "tech" },
-          { text: "'A visionary founder and financial strategist who scales empires.'", cat: "business" },
-          { text: "'A world-class product designer who crafts magical digital experiences.'", cat: "design" },
-          { text: "'A pioneering healthcare specialist and cognitive scientist.'", cat: "care" }
-        ]
-      },
-      {
-        cat: "Future Outlook",
-        q: "20. What is your philosophy on the future of careers?",
-        options: [
-          { text: "Technology builds the foundation; those who code shape reality.", cat: "tech" },
-          { text: "Commerce drives civilization; those who understand value lead nations.", cat: "business" },
-          { text: "Perception is reality; those who master human experience define culture.", cat: "design" },
-          { text: "Humanity is paramount; those who heal and empower society sustain our future.", cat: "care" }
-        ]
-      }
-    ];
-
-    // Fix small typo in question 18 option 2 cat mapping:
-    questions[17].options[1].cat = "business";
-
-    const careerProfiles = {
-      tech: {
-        title: "Software, AI & Cyber Security Architect",
-        type: "Core + Unconventional Mix",
-        demand: "Market Demand: Extremely High",
-        desc: "You possess a rigorous logical framework suited for designing scalable software, training machine learning models, and fortifying cyber infrastructure.",
-        coreCourses: [
-          "1. B.Tech in Computer Science & Engineering",
-          "2. B.Sc in Mathematics & Computing"
-        ],
-        unconCourses: [
-          "1. B.Sc (Hons) in Artificial Intelligence & Data Science",
-          "2. BCA in Cyber Security & Ethical Hacking",
-          "3. B.Tech in Robotics & Autonomous Systems"
-        ]
-      },
-      business: {
-        title: "Venture Strategist & Financial Technologist",
-        type: "Core + Unconventional Mix",
-        demand: "Market Demand: High Growth",
-        desc: "Your sharp analytical and economic instincts position you to lead high-growth enterprises, manage fintech portfolios, and drive strategic expansion.",
-        coreCourses: [
-          "1. Bachelor of Business Administration (BBA)",
-          "2. B.Com (Hons) in Financial Analysis"
-        ],
-        unconCourses: [
-          "1. Bachelor of Management Studies (BMS) in Fintech",
-          "2. B.Sc in Economics, Analytics & Data Science",
-          "3. Integrated 5-Year MBA Program"
-        ]
-      },
-      design: {
-        title: "UI/UX & Immersive Product Experience Lead",
-        type: "Unconventional Creative Tech",
-        demand: "Market Demand: Rapidly Expanding",
-        desc: "You seamlessly blend visual psychology with technical empathy, making you elite at designing spatial computing, apps, and digital brand ecosystems.",
-        coreCourses: [
-          "1. Bachelor of Fine Arts (BFA) in Applied Arts",
-          "2. BA in Digital Media & Mass Communication"
-        ],
-        unconCourses: [
-          "1. B.Des (Bachelor of Design) in UI/UX & Interaction Design",
-          "2. B.Sc in Animation, VFX & Spatial Gaming Design",
-          "3. Bachelor of Design in Product Innovation"
-        ]
-      },
-      care: {
-        title: "Cognitive Psychologist & Health Innovation Specialist",
-        type: "Core + Unconventional Wellness",
-        demand: "Market Demand: Critical Global Need",
-        desc: "Your deep emotional intelligence and scientific curiosity allow you to pioneer mental wellness frameworks, neuro-tech, and modern healthcare solutions.",
-        coreCourses: [
-          "1. B.Sc / BA (Hons) in Psychology",
-          "2. MBBS / Bachelor of Occupational Therapy"
-        ],
-        unconCourses: [
-          "1. B.Sc in Cognitive Neuroscience & Behavioral Tech",
-          "2. Bachelor of Social Work (BSW) in Health Policy",
-          "3. B.Sc in Bioinformatics & Biomedical Ethics"
-        ]
-      }
-    };
-
-    let currentIdx = 0;
-    let answers = new Array(questions.length).fill(null);
-
-    function showScreen(id) {
-      document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
-      document.getElementById(id).classList.add('active');
-      window.scrollTo(0, 0);
-    }
-
-    function startQuiz() {
-      currentIdx = 0;
-      answers = new Array(questions.length).fill(null);
-      renderQuestion();
-      showScreen('quiz');
-    }
-
-    function renderQuestion() {
-      const qObj = questions[currentIdx];
-      document.getElementById('q-counter').textContent = `Question ${currentIdx + 1} of ${questions.length}`;
-      document.getElementById('question-cat').textContent = qObj.cat;
-      const pct = Math.round(((currentIdx + 1) / questions.length) * 100);
-      document.getElementById('q-percent').textContent = `${pct}%`;
-      document.getElementById('progress-fill').style.width = `${pct}%`;
-      document.getElementById('question-text').textContent = qObj.q;
-
-      const list = document.getElementById('options-list');
-      list.innerHTML = '';
-      qObj.options.forEach((opt, i) => {
-        const btn = document.createElement('button');
-        btn.className = 'option-btn' + (answers[currentIdx] === i ? ' selected' : '');
-        btn.innerHTML = `<span>${opt.text}</span>`;
-        btn.onclick = () => {
-          answers[currentIdx] = i;
-          renderQuestion();
-        };
-        list.appendChild(btn);
-      });
-
-      const nextBtn = document.getElementById('next-btn');
-      nextBtn.disabled = answers[currentIdx] === null;
-      nextBtn.textContent = currentIdx === questions.length - 1 ? 'Unlock My Blueprint \u2192' : 'Next Question \u2192';
-    }
-
-    function prevQuestion() {
-      if (currentIdx > 0) {
-        currentIdx--;
-        renderQuestion();
-      } else {
-        showScreen('home');
-      }
-    }
-
-    function nextQuestion() {
-      if (currentIdx < questions.length - 1) {
-        currentIdx++;
-        renderQuestion();
-      } else {
-        calculateResults();
-      }
-    }
-
-    function calculateResults() {
-      const scores = { tech: 0, business: 0, design: 0, care: 0 };
-      answers.forEach((ansIdx, qIdx) => {
-        if (ansIdx !== null) {
-          const cat = questions[qIdx].options[ansIdx].cat;
-          scores[cat]++;
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+                        serif: ['"Fraunces"', 'serif'],
+                    },
+                    colors: {
+                        cream: '#FDFBF7',
+                        ink: '#1E2022',
+                        sage: '#E3ECE4',
+                        lavender: '#EAE6F5',
+                        peach: '#F9E5DC',
+                        butter: '#FBF1D5',
+                        sky: '#E1EFF6',
+                    },
+                    boxShadow: {
+                        'editorial': '4px 4px 0px #1E2022',
+                        'editorial-sm': '2px 2px 0px #1E2022',
+                        'editorial-lg': '6px 6px 0px #1E2022',
+                    }
+                }
+            }
         }
-      });
+    </script>
+    <style>
+        body {
+            background-color: #FDFBF7;
+            color: #1E2022;
+            /* Subtle graph paper grid background for a tactile notebook feel */
+            background-image: radial-gradient(#1E202218 1px, transparent 1px);
+            background-size: 24px 24px;
+            overflow-x: hidden;
+        }
 
-      const sorted = Object.keys(scores).sort((a, b) => scores[b] - scores[a]).slice(0, 3);
-      const container = document.getElementById('results-container');
-      container.innerHTML = '';
+        .editorial-card {
+            background-color: #FFFFFF;
+            border: 2px solid #1E2022;
+            border-radius: 1.25rem;
+            box-shadow: 4px 4px 0px #1E2022;
+            transition: transform 0.18s ease, box-shadow 0.18s ease;
+        }
 
-      sorted.forEach((cat, rank) => {
-        const profile = careerProfiles[cat];
-        const fitScore = Math.min(98, Math.max(72, 70 + scores[cat] * 3 - rank * 2));
-        const card = document.createElement('div');
-        card.className = 'career-card';
-        card.innerHTML = `
-          <div class="career-top">
-            <div class="career-title">#${rank + 1} ${profile.title}</div>
-            <div class="badges">
-              <span class="fit-badge">${fitScore}% Match Score</span>
-              <span class="type-badge">${profile.type}</span>
-              <span class="demand-badge">${profile.demand}</span>
-            </div>
-          </div>
-          <p class="career-desc">${profile.desc}</p>
-          <div class="courses-grid">
-            <div class="course-box">
-              <h4>🏛️ Core University Degrees</h4>
-              <ul>${profile.coreCourses.map(c => `<li>${c}</li>`).join('')}</ul>
-            </div>
-            <div class="course-box">
-              <h4>🚀 Futuristic & Unconventional Paths</h4>
-              <ul>${profile.unconCourses.map(c => `<li>${c}</li>`).join('')}</ul>
-            </div>
-          </div>
-        `;
-        container.appendChild(card);
-      });
+        .editorial-btn {
+            border: 2px solid #1E2022;
+            border-radius: 0.875rem;
+            box-shadow: 3px 3px 0px #1E2022;
+            transition: all 0.15s ease;
+        }
 
-      showScreen('results');
-    }
-  </script>
+        .editorial-btn:hover {
+            transform: translate(-1px, -1px);
+            box-shadow: 4px 4px 0px #1E2022;
+        }
+
+        .editorial-btn:active {
+            transform: translate(2px, 2px);
+            box-shadow: 1px 1px 0px #1E2022;
+        }
+
+        .option-btn {
+            background-color: #FFFFFF;
+            border: 2px solid #1E2022;
+            border-radius: 1rem;
+            box-shadow: 3px 3px 0px #1E2022;
+            transition: all 0.16s ease;
+            text-align: left;
+        }
+
+        .option-btn:hover {
+            background-color: #FBF1D5;
+            transform: translate(-1px, -1px);
+            box-shadow: 4px 4px 0px #1E2022;
+        }
+
+        .option-btn.selected {
+            background-color: #E3ECE4;
+            transform: translate(2px, 2px);
+            box-shadow: 1px 1px 0px #1E2022;
+        }
+
+        /* Subtle float animation for line-art doodles */
+        @keyframes gentleFloat {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-5px) rotate(2deg); }
+        }
+        .doodle-float {
+            animation: gentleFloat 6s ease-in-out infinite;
+        }
+        .doodle-float-delayed {
+            animation: gentleFloat 7s ease-in-out 2s infinite;
+        }
+
+        .fade-in {
+            animation: fadeIn 0.35s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col justify-between selection:bg-butter selection:text-ink">
+
+    <!-- Top Navigation Bar -->
+    <header class="w-full max-w-3xl mx-auto px-4 sm:px-6 pt-5 pb-3 flex items-center justify-between relative z-10">
+        <button onclick="resetToHome()" class="flex items-center gap-2.5 group focus:outline-none">
+            <!-- Minimal Compass/Trail Line-Art Logo -->
+            <div class="w-10 h-10 bg-butter border-2 border-ink rounded-xl shadow-editorial-sm flex items-center justify-center group-hover:bg-sage transition-colors">
+                <svg class="w-6 h-6 text-ink" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="12" cy="12" r="9"/>
+                    <polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/>
+                </svg>
+            </div>
+            <span class="font-serif font-bold text-2xl tracking-tight text-ink">TraiL</span>
+        </button>
+
+        <div class="px-3.5 py-1.5 bg-lavender border-2 border-ink rounded-full text-xs sm:text-sm font-semibold tracking-wide shadow-editorial-sm">
+            Class 12th Career Guide
+        </div>
+    </header>
+
+    <!-- Main Container -->
+    <main class="flex-grow w-full max-w-2xl mx-auto px-4 sm:px-6 py-6 flex flex-col justify-center relative">
+
+        <!-- Decorative Minimalist Doodles (Background Layer) -->
+        <!-- Top Left Paper Airplane Doodle -->
+        <svg class="hidden sm:block w-16 h-16 text-ink/75 absolute -left-8 top-8 pointer-events-none doodle-float" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M54 10L8 29l17 7 29-26z"/>
+            <path d="M25 36v15l9-9"/>
+            <path d="M25 36l17 8 12-34"/>
+            <path d="M6 48c4-2 8-1 11 2" stroke-dasharray="3 3"/>
+        </svg>
+
+        <!-- Bottom Right Open Book / Sparkle Doodle -->
+        <svg class="hidden sm:block w-16 h-16 text-ink/75 absolute -right-8 bottom-10 pointer-events-none doodle-float-delayed" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M32 18c-6-4-15-5-22-2v32c7-3 16-2 22 2 6-4 15-5 22-2V16c-7-3-16-2-22 2z"/>
+            <path d="M32 18v32"/>
+            <path d="M46 6l1.5 3.5L51 11l-3.5 1.5L46 16l-1.5-3.5L41 11l3.5-1.5L46 6z"/>
+        </svg>
+
+        <!-- SCREEN 1: HOME / ONBOARDING -->
+        <section id="home-screen" class="fade-in space-y-6">
+            <div class="editorial-card p-6 sm:p-10 bg-white relative overflow-hidden">
+                <!-- Top Pastel Accent Strip -->
+                <div class="flex gap-2 mb-6">
+                    <span class="inline-block w-8 h-2.5 rounded-full bg-sage border border-ink"></span>
+                    <span class="inline-block w-8 h-2.5 rounded-full bg-lavender border border-ink"></span>
+                    <span class="inline-block w-8 h-2.5 rounded-full bg-peach border border-ink"></span>
+                </div>
+
+                <!-- Minimalist Lightbulb Line-Art Doodle -->
+                <div class="w-12 h-12 bg-peach border-2 border-ink rounded-2xl flex items-center justify-center mb-5 shadow-editorial-sm">
+                    <svg class="w-6 h-6 text-ink" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M9 18h6"/>
+                        <path d="M10 22h4"/>
+                        <path d="M12 2a7 7 0 0 0-4 12.7V17h8v-2.3A7 7 0 0 0 12 2z"/>
+                    </svg>
+                </div>
+
+                <h1 class="font-serif text-3xl sm:text-4xl font-bold text-ink leading-tight mb-4">
+                    Figure out what’s next after Class 12th—without the guesswork.
+                </h1>
+
+                <p class="text-ink/80 text-base sm:text-lg leading-relaxed mb-7">
+                    No confusing corporate buzzwords. Answer <strong>20 relatable, everyday situations</strong> about how you think, solve problems, and spend your time to unlock core college degrees and modern career paths that actually fit you.
+                </p>
+
+                <!-- Quick Feature Pills -->
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 mb-8">
+                    <div class="bg-sage/70 border-2 border-ink rounded-xl p-3.5">
+                        <div class="font-bold text-sm text-ink">20 Real-Life Scenarios</div>
+                        <div class="text-xs text-ink/75 mt-0.5">Based on daily habits &amp; choices</div>
+                    </div>
+                    <div class="bg-lavender/70 border-2 border-ink rounded-xl p-3.5">
+                        <div class="font-bold text-sm text-ink">Takes ~3 Minutes</div>
+                        <div class="text-xs text-ink/75 mt-0.5">Simple, honest personality check</div>
+                    </div>
+                    <div class="bg-butter/80 border-2 border-ink rounded-xl p-3.5">
+                        <div class="font-bold text-sm text-ink">Core + Modern Paths</div>
+                        <div class="text-xs text-ink/75 mt-0.5">Degrees &amp; emerging careers</div>
+                    </div>
+                </div>
+
+                <button onclick="startQuiz()" class="w-full sm:w-auto px-8 py-4 bg-ink text-cream font-bold text-base sm:text-lg editorial-btn flex items-center justify-center gap-2.5 hover:bg-ink/90">
+                    <span>Start the Career Check</span>
+                    <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                        <line x1="5" y1="12" x2="19" y2="12"/>
+                        <polyline points="12 5 19 12 12 19"/>
+                    </svg>
+                </button>
+            </div>
+
+            <!-- Small Trust / Method Note -->
+            <div class="flex items-center justify-center gap-2 text-xs sm:text-sm text-ink/70 font-medium px-2 text-center">
+                <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/>
+                </svg>
+                <span>Designed specifically for Class 12th students across Science, Commerce &amp; Humanities.</span>
+            </div>
+        </section>
+
+        <!-- SCREEN 2: 20-QUESTION PERSONALITY ASSESSMENT -->
+        <section id="quiz-screen" class="hidden fade-in space-y-5">
+            <!-- Progress Header Card -->
+            <div class="bg-white border-2 border-ink rounded-2xl p-4 shadow-editorial-sm">
+                <div class="flex items-center justify-between text-xs sm:text-sm font-bold mb-2">
+                    <span id="question-counter" class="px-2.5 py-0.5 bg-butter border border-ink rounded-lg">Question 1 of 20</span>
+                    <span id="category-badge" class="text-ink/75">Everyday Habits</span>
+                    <span id="progress-percent" class="text-ink">5%</span>
+                </div>
+                <div class="w-full h-3 bg-cream border-2 border-ink rounded-full overflow-hidden">
+                    <div id="progress-bar" class="h-full bg-sage transition-all duration-300 ease-out" style="width: 5%"></div>
+                </div>
+            </div>
+
+            <!-- Main Question Card -->
+            <div id="question-card" class="editorial-card p-6 sm:p-8 bg-white">
+                <div class="flex items-start justify-between gap-4 mb-6">
+                    <h2 id="question-text" class="font-serif text-xl sm:text-2xl font-bold text-ink leading-snug">
+                        Loading question...
+                    </h2>
+                    <!-- Tiny Corner Star Doodle -->
+                    <svg class="w-7 h-7 shrink-0 text-ink/60 hidden sm:block" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M12 3l2.2 5.8L20 11l-5.8 2.2L12 19l-2.2-5.8L4 11l5.8-2.2L12 3z"/>
+                    </svg>
+                </div>
+
+                <!-- Options Container -->
+                <div id="options-container" class="space-y-3.5">
+                    <!-- Options injected via JS -->
+                </div>
+
+                <!-- Navigation Controls -->
+                <div class="flex items-center justify-between mt-7 pt-5 border-t-2 border-ink/10">
+                    <button id="prev-btn" onclick="prevQuestion()" class="px-4 py-2.5 bg-cream text-ink font-semibold text-sm editorial-btn disabled:opacity-40 disabled:pointer-events-none flex items-center gap-1.5">
+                        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                            <line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/>
+                        </svg>
+                        <span>Back</span>
+                    </button>
+
+                    <span class="text-xs text-ink/60 font-medium hidden sm:inline">Pick the option that sounds most like you</span>
+
+                    <button id="next-btn" onclick="nextQuestion()" class="px-5 py-2.5 bg-lavender text-ink font-bold text-sm editorial-btn disabled:opacity-40 disabled:pointer-events-none flex items-center gap-1.5">
+                        <span id="next-btn-label">Next</span>
+                        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                            <line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- SCREEN 3: RESULTS & CAREER BLUEPRINT -->
+        <section id="results-screen" class="hidden fade-in space-y-6">
+            <!-- Top Summary Banner -->
+            <div class="editorial-card p-6 sm:p-8 bg-sage relative">
+                <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                    <span class="px-3 py-1 bg-white border-2 border-ink rounded-full text-xs font-bold uppercase tracking-wider">
+                        Your Career Blueprint
+                    </span>
+                    <span id="top-match-score" class="px-3 py-1 bg-butter border-2 border-ink rounded-full text-xs font-bold">
+                        92% Personality Fit
+                    </span>
+                </div>
+
+                <h2 id="top-career-title" class="font-serif text-2xl sm:text-3xl font-bold text-ink mb-2">
+                    Product &amp; Tech Builder
+                </h2>
+                <p id="top-career-tagline" class="text-ink/85 text-sm sm:text-base leading-relaxed mb-4">
+                    You enjoy figuring out how things work behind the scenes and building practical tools that solve everyday problems.
+                </p>
+
+                <!-- Trait Breakdown Pills -->
+                <div id="trait-pills" class="flex flex-wrap gap-2">
+                    <!-- Injected via JS -->
+                </div>
+            </div>
+
+            <!-- Primary Match Pathways -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+                <!-- Core University Degrees -->
+                <div class="editorial-card p-5 sm:p-6 bg-white">
+                    <div class="flex items-center gap-2.5 mb-4">
+                        <div class="w-9 h-9 bg-sky border-2 border-ink rounded-xl flex items-center justify-center shrink-0">
+                            <svg class="w-5 h-5 text-ink" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/>
+                            </svg>
+                        </div>
+                        <div>
+                            <h3 class="font-bold text-base text-ink">Core University Degrees</h3>
+                            <p class="text-xs text-ink/65">Strong traditional college foundations</p>
+                        </div>
+                    </div>
+                    <ul id="core-degrees-list" class="space-y-2.5 text-sm">
+                        <!-- Injected via JS -->
+                    </ul>
+                </div>
+
+                <!-- Futuristic & Unconventional Paths -->
+                <div class="editorial-card p-5 sm:p-6 bg-lavender/45">
+                    <div class="flex items-center gap-2.5 mb-4">
+                        <div class="w-9 h-9 bg-peach border-2 border-ink rounded-xl flex items-center justify-center shrink-0">
+                            <svg class="w-5 h-5 text-ink" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/>
+                            </svg>
+                        </div>
+                        <div>
+                            <h3 class="font-bold text-base text-ink">Modern &amp; Emerging Paths</h3>
+                            <p class="text-xs text-ink/65">High-growth roles beyond standard titles</p>
+                        </div>
+                    </div>
+                    <ul id="modern-paths-list" class="space-y-2.5 text-sm">
+                        <!-- Injected via JS -->
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Runner-Up Career Match -->
+            <div class="editorial-card p-5 sm:p-6 bg-butter/60">
+                <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+                    <span class="text-xs font-bold uppercase tracking-wider text-ink/70">Strong Second Match</span>
+                    <span id="runner-up-score" class="px-2.5 py-0.5 bg-white border border-ink rounded-full text-xs font-bold">84% Fit</span>
+                </div>
+                <h3 id="runner-up-title" class="font-serif text-xl font-bold text-ink mb-1">
+                    Creative &amp; Experience Designer
+                </h3>
+                <p id="runner-up-desc" class="text-sm text-ink/80 mb-3">
+                    A great secondary blend if you want to combine your strengths with visual storytelling and user empathy.
+                </p>
+                <div id="runner-up-tags" class="flex flex-wrap gap-2 text-xs font-semibold">
+                    <!-- Injected via JS -->
+                </div>
+            </div>
+
+            <!-- Action Footer -->
+            <div class="flex flex-col sm:flex-row items-center justify-center gap-3 pt-2">
+                <button onclick="startQuiz()" class="w-full sm:w-auto px-6 py-3.5 bg-white text-ink font-bold text-sm editorial-btn flex items-center justify-center gap-2">
+                    <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                        <polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"/>
+                    </svg>
+                    <span>Retake Assessment</span>
+                </button>
+                <button onclick="copySummary()" id="copy-btn" class="w-full sm:w-auto px-6 py-3.5 bg-ink text-cream font-bold text-sm editorial-btn flex items-center justify-center gap-2">
+                    <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                        <rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>
+                    </svg>
+                    <span id="copy-btn-text">Copy My Result</span>
+                </button>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Subtle Footer -->
+    <footer class="w-full max-w-3xl mx-auto px-4 py-5 text-center text-xs text-ink/60">
+        TraiL Career Guide · Built for Class 12th Students
+    </footer>
+
+    <!-- Application Logic -->
+    <script>
+        /**
+         * 20 Relatable, Real-Life Personality Questions for Class 12th Students
+         * Dimensions:
+         * - tech: Analytical, Tech & Problem Solving
+         * - creative: Visual, Design & Storytelling
+         * - business: Strategy, Money & Leadership
+         * - people: Empathy, Communication & Society
+         */
+        const questions = [
+            {
+                category: "Group Projects",
+                text: "Your class is organizing a farewell party or school fest, and things are getting chaotic. What do you naturally end up doing?",
+                options: [
+                    { text: "Setting up the sound system, ticketing sheet, or fixing tech glitches", weights: { tech: 3, business: 1 } },
+                    { text: "Designing the posters, stage theme, and social media reels", weights: { creative: 3, people: 1 } },
+                    { text: "Managing the budget, negotiating with vendors, and keeping everyone on schedule", weights: { business: 3, tech: 1 } },
+                    { text: "Welcoming guests, hyping up the crowd, and making sure no one feels left out", weights: { people: 3, creative: 1 } }
+                ]
+            },
+            {
+                category: "Daily Curiosity",
+                text: "When you try out a brand-new app or website on your phone, what catches your attention first?",
+                options: [
+                    { text: "How fast it loads and wondering how the features were coded", weights: { tech: 3 } },
+                    { text: "The colors, fonts, animations, and whether the layout feels clean or messy", weights: { creative: 3 } },
+                    { text: "How the app actually makes money and why people would pay for it", weights: { business: 3 } },
+                    { text: "How easy it is for someone like my parents or younger siblings to use", weights: { people: 2, creative: 1 } }
+                ]
+            },
+            {
+                category: "Helping Friends",
+                text: "A close friend calls you stressed out before an exam or a big decision. How do you usually help them?",
+                options: [
+                    { text: "Break their syllabus or problem down into a logical step-by-step checklist", weights: { tech: 2, business: 2 } },
+                    { text: "Make them a funny meme, playlist, or visual mind-map to lighten the mood", weights: { creative: 3, people: 1 } },
+                    { text: "Give them a realistic pep talk on outcomes and what matters long-term", weights: { business: 3, people: 1 } },
+                    { text: "Listen patiently first and help them talk through what they're feeling", weights: { people: 3 } }
+                ]
+            },
+            {
+                category: "Free Time",
+                text: "You have a completely free Sunday afternoon with zero homework. What sounds most fun?",
+                options: [
+                    { text: "Tinkering with a gadget, coding a mini-tool, or solving tough logic puzzles", weights: { tech: 3 } },
+                    { text: "Sketching, editing videos, decorating your room, or photography", weights: { creative: 3 } },
+                    { text: "Reading about startups, stocks, sports stats, or flipping/selling items online", weights: { business: 3 } },
+                    { text: "Hanging out at a café with friends, volunteering, or debating real-world topics", weights: { people: 3 } }
+                ]
+            },
+            {
+                category: "Everyday Observation",
+                text: "You walk past a local bakery or café that has great food, yet it is always empty. What is your first thought?",
+                options: [
+                    { text: "They aren't even listed properly on Google Maps or food delivery apps", weights: { tech: 2, business: 2 } },
+                    { text: "Their signboard, lighting, and menu design look outdated and uninviting", weights: { creative: 3 } },
+                    { text: "Their pricing or location doesn't match what nearby students can afford", weights: { business: 3 } },
+                    { text: "The staff doesn't greet customers warmly or build a friendly vibe", weights: { people: 3 } }
+                ]
+            },
+            {
+                category: "Learning Style",
+                text: "When you have to learn a difficult topic for school, which method works best for you?",
+                options: [
+                    { text: "Understanding the core formula or logic so I can derive anything from scratch", weights: { tech: 3 } },
+                    { text: "Drawing diagrams, color-coding notes, or watching visual explainers", weights: { creative: 3 } },
+                    { text: "Connecting it to real-life case studies, news, or practical uses", weights: { business: 2, people: 1 } },
+                    { text: "Discussing it out loud and explaining the topic to a friend", weights: { people: 3 } }
+                ]
+            },
+            {
+                category: "Tech & Gadgets",
+                text: "Someone in your family says, 'My phone is acting weird and running super slow.' What do you do?",
+                options: [
+                    { text: "Dive into settings, clear cache, check suspicious apps, and fix it systematically", weights: { tech: 3 } },
+                    { text: "Clean up their home screen layout and organize their apps into neat folders", weights: { creative: 2, people: 1 } },
+                    { text: "Calculate if repairing it is worth the cost or if upgrading makes better financial sense", weights: { business: 3 } },
+                    { text: "Sit with them patiently and show them simple habits so it doesn't happen again", weights: { people: 3 } }
+                ]
+            },
+            {
+                category: "Money & Pocket Money",
+                text: "If you were given ₹5,000 today with no rules attached, what would you most likely do?",
+                options: [
+                    { text: "Buy a cool tech accessory, sensor kit, or software subscription to experiment with", weights: { tech: 3 } },
+                    { text: "Spend it on art supplies, thrift fashion, concert tickets, or camera gear", weights: { creative: 3 } },
+                    { text: "Save most of it, invest a part, or use it to start a small reselling/side hustle", weights: { business: 3 } },
+                    { text: "Plan an outing with friends or buy thoughtful gifts for family", weights: { people: 3 } }
+                ]
+            },
+            {
+                category: "Content & Media",
+                text: "When you're scrolling YouTube or Instagram, which type of videos keep you hooked till the end?",
+                options: [
+                    { text: "How things are built, science experiments, tech reviews, or mystery breakdowns", weights: { tech: 3 } },
+                    { text: "Cinematography, design makeovers, music production, or digital art", weights: { creative: 3 } },
+                    { text: "How big brands grew or failed, finance tips, and career/business stories", weights: { business: 3 } },
+                    { text: "Interviews, psychology, comedy sketches, and social experiments", weights: { people: 3 } }
+                ]
+            },
+            {
+                category: "Teamwork Friction",
+                text: "In a 4-person school presentation, two teammates start arguing over what to include. How do you react?",
+                options: [
+                    { text: "Look at the grading rubric and pick whichever facts are objectively strongest", weights: { tech: 3 } },
+                    { text: "Suggest a creative way to visually combine both of their ideas into one slide", weights: { creative: 3 } },
+                    { text: "Split the sections by time limit and make a quick executive decision to move on", weights: { business: 3 } },
+                    { text: "Calm both sides down so everyone feels heard and the team stays friendly", weights: { people: 3 } }
+                ]
+            },
+            {
+                category: "Shopping & Choices",
+                text: "You are buying a new pair of sneakers or a backpack. How do you make your final pick?",
+                options: [
+                    { text: "Compare material specs, durability ratings, and dozens of user reviews", weights: { tech: 2, business: 1 } },
+                    { text: "Pick the one with the sharpest color combination and unique silhouette", weights: { creative: 3 } },
+                    { text: "Wait for a sale, compare prices across 4 sites, and grab the best value deal", weights: { business: 3 } },
+                    { text: "Ask friends what looks best or pick a brand whose story/values I respect", weights: { people: 3 } }
+                ]
+            },
+            {
+                category: "Problem Solving",
+                text: "Your school canteen always has a massive, slow-moving crowd during the 20-minute break. How would you fix it?",
+                options: [
+                    { text: "Build a simple pre-order token system or QR menu so food is ready before break", weights: { tech: 3, business: 1 } },
+                    { text: "Redesign the counter layout with clear color-coded signs and separate pickup lanes", weights: { creative: 3 } },
+                    { text: "Bundle top-selling snacks into fast fixed-price combos to speed up billing", weights: { business: 3 } },
+                    { text: "Stagger break timings by grade or train student volunteers to manage the queue", weights: { people: 3 } }
+                ]
+            },
+            {
+                category: "Personal Strengths",
+                text: "Which compliment from a teacher or friend would genuinely make your day?",
+                options: [
+                    { text: "'You're the sharpest problem-solver I know—you always figure things out.'", weights: { tech: 3 } },
+                    { text: "'You have an amazing eye for aesthetics and original ideas.'", weights: { creative: 3 } },
+                    { text: "'You're super practical, street-smart, and know how to get results.'", weights: { business: 3 } },
+                    { text: "'You really understand people and know how to bring out the best in others.'", weights: { people: 3 } }
+                ]
+            },
+            {
+                category: "Travel & Trips",
+                text: "You are going on a weekend trip with friends. Which responsibility do you happily volunteer for?",
+                options: [
+                    { text: "Handling offline maps, live routes, and keeping all bookings organized digitally", weights: { tech: 3 } },
+                    { text: "Taking all the group photos, scouting cool spots, and making the trip vlog", weights: { creative: 3 } },
+                    { text: "Tracking everyone's split expenses and finding the best deals on stays", weights: { business: 3 } },
+                    { text: "Planning fun games, chatting with locals, and keeping the group energy high", weights: { people: 3 } }
+                ]
+            },
+            {
+                category: "Pet Peeves",
+                text: "Which everyday annoyance bothers you the most?",
+                options: [
+                    { text: "Buggy apps, slow Wi-Fi, or repetitive tasks that could easily be automated", weights: { tech: 3 } },
+                    { text: "Cluttered posters, mismatched colors, or poorly edited videos", weights: { creative: 3 } },
+                    { text: "Wasted time, disorganized plans, or people overpaying for simple things", weights: { business: 3 } },
+                    { text: "Unfairness, miscommunication, or people being ignored in a conversation", weights: { people: 3 } }
+                ]
+            },
+            {
+                category: "Reading & Stories",
+                text: "If you were writing a short article or thread that 10,000 students would read, what would it be about?",
+                options: [
+                    { text: "Cool free AI tools, productivity hacks, or how everyday tech secretly works", weights: { tech: 3 } },
+                    { text: "How movies, music, and design shape our mood and culture", weights: { creative: 3 } },
+                    { text: "Smart money habits for teenagers and how young founders build businesses", weights: { business: 3 } },
+                    { text: "Handling exam stress, friendships, and understanding human behavior", weights: { people: 3 } }
+                ]
+            },
+            {
+                category: "Games & Strategy",
+                text: "When playing a board game, video game, or sport, what is your natural playing style?",
+                options: [
+                    { text: "Testing game mechanics, finding hidden patterns, and optimizing my setup", weights: { tech: 3 } },
+                    { text: "Customizing my character/style and pulling off creative, unexpected moves", weights: { creative: 3 } },
+                    { text: "Calculating risk vs. reward and playing strategically to win the long game", weights: { business: 3 } },
+                    { text: "Coordinating with teammates, reading opponents' bluffs, and keeping morale up", weights: { people: 3 } }
+                ]
+            },
+            {
+                category: "Future Workspace",
+                text: "Picture yourself at age 24. Which workday sounds the most energizing to you?",
+                options: [
+                    { text: "Deep in focus with headphones on, building software, models, or solving tough data puzzles", weights: { tech: 3 } },
+                    { text: "Working in a bright studio sketching interfaces, brands, or visual stories", weights: { creative: 3 } },
+                    { text: "Pitching ideas, analyzing market trends, and leading a fast-moving project team", weights: { business: 3 } },
+                    { text: "Meeting people, counseling, teaching, or shaping policies that improve daily lives", weights: { people: 3 } }
+                ]
+            },
+            {
+                category: "Decision Making",
+                text: "When you have to make a tough personal choice, what do you trust the most?",
+                options: [
+                    { text: "Hard facts, pros-and-cons lists, and logical cause-and-effect", weights: { tech: 3 } },
+                    { text: "My gut instinct and what feels most authentic and exciting to create", weights: { creative: 3 } },
+                    { text: "Practical outcomes, future growth, and what gives me the best leverage", weights: { business: 3 } },
+                    { text: "How the choice will impact the people around me and my personal values", weights: { people: 3 } }
+                ]
+            },
+            {
+                category: "Big Picture",
+                text: "Finally, if you could build or improve one thing in the world over the next 5 years, what would it be?",
+                options: [
+                    { text: "Smarter, safer technology and apps that solve everyday problems automatically", weights: { tech: 3 } },
+                    { text: "More thoughtful, human-friendly products, spaces, and digital experiences", weights: { creative: 3 } },
+                    { text: "A sustainable, profitable company that creates jobs and scales globally", weights: { business: 3 } },
+                    { text: "Better education, mental health support, and opportunities for underserved communities", weights: { people: 3 } }
+                ]
+            }
+        ];
+
+        // Career Profiles mapped to dominant personality dimensions
+        const careerProfiles = {
+            tech: {
+                title: "Software, AI & Systems Builder",
+                tagline: "You have a logical, structured mind that enjoys figuring out how things work behind the scenes and building reliable solutions to everyday problems.",
+                coreDegrees: [
+                    "B.Tech / B.E. in Computer Science & Engineering",
+                    "B.Sc. (Hons) in Computer Science / Mathematics & Computing",
+                    "BCA (Bachelor of Computer Applications)"
+                ],
+                modernPaths: [
+                    "AI & Machine Learning Engineer (Very High Demand)",
+                    "Cyber Security & Ethical Hacking Specialist",
+                    "Full-Stack Product Engineer & Cloud Architect"
+                ],
+                tags: ["Logical Problem Solver", "Systems Thinker", "Tech-Savvy"]
+            },
+            creative: {
+                title: "Product, UI/UX & Experience Designer",
+                tagline: "You notice details others miss—from clunky layouts to visual storytelling—and thrive when turning messy ideas into clean, human-friendly experiences.",
+                coreDegrees: [
+                    "B.Des (Bachelor of Design) in Communication / Interaction Design",
+                    "B.F.A. (Bachelor of Fine Arts) / Visual Communication",
+                    "B.Sc. in Multimedia, Animation & Digital Media"
+                ],
+                modernPaths: [
+                    "UI/UX & Digital Product Designer (Very High Demand)",
+                    "Creative Technologist & Brand Identity Strategist",
+                    "AR/VR Spatial & Interactive Experience Designer"
+                ],
+                tags: ["Visual Thinker", "Detail-Oriented", "Human-Centered"]
+            },
+            business: {
+                title: "Strategy, Finance & Venture Builder",
+                tagline: "You are practical, street-smart, and naturally spot how ideas turn into real-world value, growth, and smart decisions.",
+                coreDegrees: [
+                    "BBA / BMS (Bachelor of Management Studies)",
+                    "B.Com (Hons) / B.A. (Hons) in Economics",
+                    "Integrated MBA (IPMAT / 5-Year Management)"
+                ],
+                modernPaths: [
+                    "Product Manager & Growth Strategist (Very High Demand)",
+                    "Fintech, Quantitative Finance & Investment Analyst",
+                    "Startup Founder & Venture Operations Lead"
+                ],
+                tags: ["Strategic Planner", "Practical Decision-Maker", "Outcome-Driven"]
+            },
+            people: {
+                title: "Human Behavior, Law & Impact Leader",
+                tagline: "You read people effortlessly, communicate clearly, and care deeply about fairness, guidance, and solving human-centered challenges.",
+                coreDegrees: [
+                    "B.A. (Hons) in Psychology / Applied Sociology",
+                    "B.A. LL.B. (5-Year Integrated Law)",
+                    "B.A. in Journalism, Mass Communication & Public Policy"
+                ],
+                modernPaths: [
+                    "Behavioral Economist & User Researcher (High Demand)",
+                    "Organizational Psychologist & Talent Strategist",
+                    "Tech Policy, Media Strategy & Social Impact Consultant"
+                ],
+                tags: ["High Empathy", "Clear Communicator", "People-First"]
+            }
+        };
+
+        // State Variables
+        let currentIndex = 0;
+        let userAnswers = new Array(questions.length).fill(null);
+        let latestResultSummary = "";
+
+        // DOM References
+        const homeScreen = document.getElementById('home-screen');
+        const quizScreen = document.getElementById('quiz-screen');
+        const resultsScreen = document.getElementById('results-screen');
+
+        function resetToHome() {
+            quizScreen.classList.add('hidden');
+            resultsScreen.classList.add('hidden');
+            homeScreen.classList.remove('hidden');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function startQuiz() {
+            currentIndex = 0;
+            userAnswers = new Array(questions.length).fill(null);
+            homeScreen.classList.add('hidden');
+            resultsScreen.classList.add('hidden');
+            quizScreen.classList.remove('hidden');
+            renderQuestion();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function renderQuestion() {
+            const q = questions[currentIndex];
+            const total = questions.length;
+            const progress = Math.round(((currentIndex + 1) / total) * 100);
+
+            document.getElementById('question-counter').textContent = `Question ${currentIndex + 1} of ${total}`;
+            document.getElementById('category-badge').textContent = q.category;
+            document.getElementById('progress-percent').textContent = `${progress}%`;
+            document.getElementById('progress-bar').style.width = `${progress}%`;
+            document.getElementById('question-text').textContent = `${currentIndex + 1}. ${q.text}`;
+
+            const optionsContainer = document.getElementById('options-container');
+            optionsContainer.innerHTML = '';
+
+            const letters = ['A', 'B', 'C', 'D'];
+            q.options.forEach((opt, idx) => {
+                const isSelected = userAnswers[currentIndex] === idx;
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                btn.className = `w-full p-4 option-btn flex items-start gap-3.5 ${isSelected ? 'selected' : ''}`;
+                btn.onclick = () => selectOption(idx);
+
+                btn.innerHTML = `
+                    <span class="w-7 h-7 rounded-lg border-2 border-ink flex items-center justify-center font-bold text-xs shrink-0 mt-0.5 ${isSelected ? 'bg-ink text-cream' : 'bg-cream text-ink'}">
+                        ${letters[idx]}
+                    </span>
+                    <span class="text-sm sm:text-base font-medium text-ink leading-snug">${opt.text}</span>
+                `;
+                optionsContainer.appendChild(btn);
+            });
+
+            // Update Navigation Buttons
+            document.getElementById('prev-btn').disabled = currentIndex === 0;
+            const nextBtn = document.getElementById('next-btn');
+            const nextBtnLabel = document.getElementById('next-btn-label');
+
+            nextBtn.disabled = userAnswers[currentIndex] === null;
+            nextBtnLabel.textContent = currentIndex === total - 1 ? 'See My Career Blueprint' : 'Next';
+        }
+
+        function selectOption(optionIdx) {
+            userAnswers[currentIndex] = optionIdx;
+            renderQuestion();
+
+            // Auto-advance smoothly after a brief visual confirmation
+            setTimeout(() => {
+                if (currentIndex < questions.length - 1) {
+                    currentIndex++;
+                    renderQuestion();
+                } else {
+                    calculateResults();
+                }
+            }, 240);
+        }
+
+        function prevQuestion() {
+            if (currentIndex > 0) {
+                currentIndex--;
+                renderQuestion();
+            }
+        }
+
+        function nextQuestion() {
+            if (userAnswers[currentIndex] === null) return;
+            if (currentIndex < questions.length - 1) {
+                currentIndex++;
+                renderQuestion();
+            } else {
+                calculateResults();
+            }
+        }
+
+        function calculateResults() {
+            const scores = { tech: 0, creative: 0, business: 0, people: 0 };
+
+            userAnswers.forEach((ansIdx, qIdx) => {
+                if (ansIdx !== null) {
+                    const weights = questions[qIdx].options[ansIdx].weights;
+                    for (const [key, val] of Object.entries(weights)) {
+                        scores[key] += val;
+                    }
+                }
+            });
+
+            // Sort dimensions from highest to lowest
+            const sorted = Object.entries(scores).sort((a, b) => b[1] - a[1]);
+            const topKey = sorted[0][0];
+            const secondKey = sorted[1][0];
+
+            const topScoreRaw = sorted[0][1];
+            const secondScoreRaw = sorted[1][1];
+
+            // Normalize into realistic, encouraging fit percentages (78% - 96%)
+            const maxPossible = 60;
+            const topPercent = Math.min(96, Math.max(82, Math.round(74 + (topScoreRaw / maxPossible) * 24)));
+            const secondPercent = Math.min(topPercent - 4, Math.max(74, Math.round(68 + (secondScoreRaw / maxPossible) * 22)));
+
+            const topProfile = careerProfiles[topKey];
+            const secondProfile = careerProfiles[secondKey];
+
+            // Populate Results UI
+            document.getElementById('top-match-score').textContent = `${topPercent}% Personality Fit`;
+            document.getElementById('top-career-title').textContent = `#1 ${topProfile.title}`;
+            document.getElementById('top-career-tagline').textContent = topProfile.tagline;
+
+            const traitPills = document.getElementById('trait-pills');
+            traitPills.innerHTML = topProfile.tags.map(tag => `
+                <span class="px-3 py-1 bg-white/90 border border-ink rounded-full text-xs font-semibold text-ink">
+                    ✦ ${tag}
+                </span>
+            `).join('');
+
+            const coreList = document.getElementById('core-degrees-list');
+            coreList.innerHTML = topProfile.coreDegrees.map((deg, i) => `
+                <li class="flex items-start gap-2.5 p-2.5 bg-cream border border-ink/20 rounded-xl">
+                    <span class="font-bold text-ink shrink-0">${i + 1}.</span>
+                    <span class="font-medium text-ink">${deg}</span>
+                </li>
+            `).join('');
+
+            const modernList = document.getElementById('modern-paths-list');
+            modernList.innerHTML = topProfile.modernPaths.map((path, i) => `
+                <li class="flex items-start gap-2.5 p-2.5 bg-white border border-ink/20 rounded-xl">
+                    <span class="font-bold text-ink shrink-0">→</span>
+                    <span class="font-medium text-ink">${path}</span>
+                </li>
+            `).join('');
+
+            // Runner-up section
+            document.getElementById('runner-up-score').textContent = `${secondPercent}% Fit`;
+            document.getElementById('runner-up-title').textContent = `#2 ${secondProfile.title}`;
+            document.getElementById('runner-up-desc').textContent = secondProfile.tagline;
+            document.getElementById('runner-up-tags').innerHTML = secondProfile.modernPaths.slice(0, 2).map(p => `
+                <span class="px-2.5 py-1 bg-white border border-ink rounded-lg text-ink">${p.split(' (')[0]}</span>
+            `).join('');
+
+            // Save summary for clipboard copy
+            latestResultSummary = `My TraiL Class 12th Career Match:\n#1 ${topProfile.title} (${topPercent}% Fit)\n• Top Degree: ${topProfile.coreDegrees[0]}\n• Modern Path: ${topProfile.modernPaths[0]}\n#2 ${secondProfile.title} (${secondPercent}% Fit)`;
+
+            // Switch Screens
+            quizScreen.classList.add('hidden');
+            resultsScreen.classList.remove('hidden');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function copySummary() {
+            const textarea = document.createElement('textarea');
+            textarea.value = latestResultSummary;
+            document.body.appendChild(textarea);
+            textarea.select();
+            try {
+                document.execCommand('copy');
+                const btnText = document.getElementById('copy-btn-text');
+                btnText.textContent = 'Copied to Clipboard!';
+                setTimeout(() => {
+                    btnText.textContent = 'Copy My Result';
+                }, 2200);
+            } catch (err) {
+                console.error('Copy failed', err);
+            }
+            document.body.removeChild(textarea);
+        }
+    </script>
 </body>
 </html>
